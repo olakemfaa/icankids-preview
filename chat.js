@@ -30,11 +30,11 @@ const A = {
   sick: [`I don’t have the sick-child policy. Please call ${PHONE} before you come in, and they’ll tell you what to do.`, ['How do you clean the toys?']],
   report: ['Your child’s teacher emails you every day with pictures and notes on meals, naps and activities. You also get newsletters, class schedules and parent-teacher conferences.', ['Can I stop by anytime?', 'Book a tour']],
   opendoor: ['Yes. The center has an open door policy for parents.', ['Book a tour']],
-  day: ['Arrival is 6:30 to 8:30, then breakfast, a morning of learning, outside time, lunch at 11:30, rest until 2:30, snack, outside again and pick-up by 6:30. Scroll this page to follow a whole day.', ['Show me the day', 'What about naps?']],
+  day: ['Arrival is 6:30 to 8:30, then breakfast, a morning of learning, outside time, lunch at 11:30, rest until 2:30, snack, outside again and pick-up by 6:30. The Daily schedule page has every class, hour by hour.', ['Show me the schedule', 'What about naps?']],
   curriculum: ['Children learn by doing. Activities are hands-on and theme-based, with letters, math, science, music, art and some sign language. Teachers plan part of the day and children start the rest.', ['Tell me about preschool', 'Book a tour']],
   outside: ['Toddlers, preschoolers and kindergartners go outside twice a day. When the weather’s bad, they use the gym.', ['What’s the rest of the day like?']],
-  reviews: ['Two-year-old twins who come here yell “Yea School” when they reach the parking lot, according to their grandparents, Maureen and George Weber. There are more quotes under “What’s worrying you?” on this page.', ['Show me the quotes', 'Book a tour']],
-  video: ['There are videos of the baby, toddler, preschool and kindergarten rooms. Each room on this page has a link to its own.', ['Show me the rooms']],
+  reviews: ['Two-year-old twins who come here yell “Yea School” when they reach the parking lot, according to their grandparents, Maureen and George Weber. There are more quotes on the About us page.', ['Show me the quotes', 'Book a tour']],
+  video: ['There are videos of the baby, toddler, preschool and kindergarten rooms. Each program page links to its own.', ['Show me the rooms']],
   jobs: [`For teaching jobs, email your resume to ${MAILTO}.`, ['Where are you?']],
   special: [`Please call ${PHONE} and tell them about your child. They can say what support they’re able to give, and you can see the room before you decide.`, ['Book a tour']],
   enroll: ['Start with a tour. After that the center will take you through the enrollment form and tell you about openings.', ['Book a tour', 'How much is it?']],
@@ -105,7 +105,7 @@ export function createBrain(getKid = () => '') {
   return {
     booking: () => b && { ...b },
     reply(raw) {
-      const s = norm(raw), jump = { 'show me the day': 'morning', 'show me the quotes': 'worries', 'show me the rooms': 'infant' }[s]; if (jump) return { say: ['Here you go.'], chips: ['Book a tour'], jump };
+      const s = norm(raw), jump = { 'show me the schedule': 'schedule', 'show me the day': 'morning', 'show me the quotes': 'about', 'show me the rooms': 'programs' }[s]; if (jump) return { say: ['Here you go.'], chips: ['Book a tour'], jump };
       if (b) {
         if (/^(cancel|stop|never ?mind|quit|no thanks)\b/.test(s)) { b = null; return { say: ['No problem, I’ve cleared that. Ask me anything else.'], chips: ['What are your hours?', 'What do they eat?'] }; }
         if (/^start over\b/.test(s)) { return (b = null, start('')); }

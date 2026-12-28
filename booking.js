@@ -50,7 +50,7 @@ export function createBooking({ S, clean, onName }) {
   function cheer() { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; const c = ['#e01f26', '#5dbb3f', '#0f6cae', '#ffc933', '#ff9440']; for (let i = 0; i < 44; i++) { const e = document.createElement('i'); e.className = 'bit'; $('bCard').append(e); const x = (Math.random() - .5) * 620, y = -120 - Math.random() * 320; e.style.background = c[i % 5]; e.animate([{ transform: 'none' }, { transform: `translate(${x * .8}px, ${y}px) rotate(${x}deg)`, easing: 'ease-in', offset: .35 }, { transform: `translate(${x}px, 520px) rotate(${x * 4}deg)` }], { duration: 1900 + Math.random() * 900, easing: 'ease-out' }).onfinish = () => e.remove(); } }
   const tap = (box, fn) => $(box).onclick = e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v ?? b.textContent, b); err(''); draw(); const again = b.dataset.v && $(box).querySelector(`[data-v="${CSS.escape(b.dataset.v)}"]`); again?.focus({ preventScroll: true }); } };
   $('bAsk').innerHTML = ASK.map(q => `<button type="button">${q}</button>`).join('');
-  tap('bAges', v => { B.age = v; S.age = v; $('age').value = v; onName(); }); tap('bDates', v => B.date = v); tap('bTimes', v => B.min = +v); tap('bWhen', v => B.when = B.when === v ? '' : v);
+  tap('bAges', v => { B.age = v; S.age = v; onName(); }); tap('bDates', v => B.date = v); tap('bTimes', v => B.min = +v); tap('bWhen', v => B.when = B.when === v ? '' : v);
   tap('bAsk', q => B.ask = B.ask.includes(q) ? B.ask.filter(x => x !== q) : [...B.ask, q]);
   let typing; $('bKid').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { S.kid = clean($('bKid').value); $('kid').value = S.kid; onName(); draw(); }, 350); };
   $('bBack').onclick = () => step(B.step - 1);
@@ -65,5 +65,5 @@ export function createBooking({ S, clean, onName }) {
   $('bAskGo').onclick = $('bEndGo').onclick = $('bStick').onclick = () => { $('bCard').scrollIntoView({ block: 'start' }); };
   new IntersectionObserver(([x]) => { $('bStick').classList.toggle('on', !x.isIntersecting && !B.done); document.body.classList.toggle('filling', x.isIntersecting); }).observe($('bCard'));
   $('bPhone').onblur = () => { const n = $('bPhone').value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, ''); if (n.length === 10) $('bPhone').value = `(${n.slice(0, 3)}) ${n.slice(3, 6)}-${n.slice(6)}`; };
-  return { open() { if (!B.age && S.age) B.age = S.age; $('bKid').value = S.kid; draw(); } };
+  return { open(age) { if (age) B.age = S.age = age; else if (!B.age && S.age) B.age = S.age; $('bKid').value = S.kid; draw(); } };
 }
