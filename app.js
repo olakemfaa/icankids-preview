@@ -26,7 +26,7 @@ let zones = [], sliding = false;
 function measure() { const h = innerHeight; zones = stops.map((el, i) => { const t = el.getBoundingClientRect().top + scrollY, H = el.offsetHeight, d = el.dataset; const z = { k: d.stop, t: +d.t, l: +(d.l || d.t), mode: d.mode, where: d.where, from: i ? t + h * (mobile ? .42 : .5) : h / 2, to: i === stops.length - 1 ? 1e7 : t + H - h * (mobile ? .3 : .5) }; if (z.to < z.from) z.from = z.to = (z.from + z.to) / 2; return z; }); }
 const clock = m => `${Math.floor(m / 60) % 12 || 12}:${String(Math.floor(m / 5) * 5 % 60).padStart(2, '0')}`;
 function scrolled() {
-  document.body.classList.toggle('scrolled', scrollY > 200); if (booked || !zones.length) return;
+  document.body.classList.toggle('scrolled', scrollY > 200); if (view !== 'home') return livePage(); if (!zones.length) return;
   const c = scrollY + innerHeight / 2; let i = zones.findIndex(z => c <= z.to); if (i < 0) i = zones.length - 1; const z = zones[i], p = zones[i - 1] || z, f = c < z.from && p !== z ? (c - p.to) / (z.from - p.to) : 1, a = f < 1 ? p : z, on = f > .5 ? z : a, t = a.t + (z.t - a.t) * f, light = a.l + (z.l - a.l) * f;
   const solid = [...document.querySelectorAll('main .solid')].find(s => { const r = s.getBoundingClientRect(); return r.top < innerHeight * .5 && r.bottom > innerHeight * .5; });
   $('clock').textContent = clock(t); $('where').textContent = solid ? solid.dataset.where : on.where; if (!sliding) $('time').value = t; $('time').style.setProperty('--at', (t - 390) / 705); $('time').setAttribute('aria-valuetext', `${clock(t)}, ${$('where').textContent}`); now = on.k;
@@ -35,7 +35,7 @@ function scrolled() {
 }
 const yFor = t => { const i = Math.max(1, zones.findIndex(z => t <= z.t)), a = zones[i - 1], b = zones[i], f = clamp((t - a.t) / (b.t - a.t), 0, 1); const mid = z => z === zones[0] ? innerHeight / 2 : mobile ? Math.min(z.to, z.from + innerHeight * .1) : z.to > 1e6 ? z.from + 60 : (z.from + z.to) / 2; return mid(a) + (mid(b) - mid(a)) * f - innerHeight / 2; };
 $('time').oninput = e => { sliding = true; scrollTo({ top: +e.target.value <= 392 ? 0 : yFor(+e.target.value), behavior: 'instant' }); }; $('time').onchange = () => { sliding = false; };
-let now = 'hero'; addEventListener('scroll', scrolled, { passive: true }); new ResizeObserver(() => { measure(); scrolled(); }).observe(document.body); addEventListener('resize', () => { measure(); scrolled(); });
+let now = 'hero'; addEventListener('scroll', scrolled, { passive: true }); new ResizeObserver(() => { if (view === 'home') measure(); scrolled(); }).observe(document.body); addEventListener('resize', () => { if (view === 'home') measure(); scrolled(); });
 const at = (list, t) => { let i = 0; while (i + 1 < list.length && list[i + 1][0] <= t) i++; return i; };
 const stateOf = (room, t) => now === 'gate' ? 'gate' : room === 'infant' ? (t < 430 ? 'gate' : (t > 750 && t < 870) ? 'rest' : 'room') : DAY[room][at(DAY[room], t)][1];
 
@@ -46,16 +46,43 @@ function route() {
   menu(false); const v = viewOf(); if (v === view) return; if (view === 'home') { back = scrollY; world?.set({ running: false }); }
   view = v; booked = v !== 'home'; const page = booked && v !== 'book';
   document.body.classList.toggle('booking', v === 'book'); document.body.classList.toggle('paged', page); document.body.classList.remove('inday');
-  $('book').hidden = v !== 'book'; $('page').hidden = !page; $('main').hidden = booked; $('page').innerHTML = page ? PAGES[v].html() : '';
+  $('book').hidden = v !== 'book'; $('page').hidden = !page; $('main').hidden = booked; $('page').innerHTML = page ? PAGES[v].html() : ''; peeked = held = null;
   document.title = v === 'book' ? 'Book a tour, I Can Kids preview' : page ? `${PAGES[v].title}, I Can Kids preview` : TITLE;
   for (const l of document.querySelectorAll('#menu a')) l.toggleAttribute('aria-current', l.hash === '#' + v); $('progBtn').classList.toggle('on', v === 'programs' || !!PROGRAMS[v]);
   if (v === 'book') { booking.open(wantAge); wantAge = ''; }
-  if (page) wirePage($('page'));
-  if (booked) { scrollTo({ top: 0, behavior: 'instant' }); (v === 'book' ? $('bTitle') : $('page').querySelector('h1')).focus({ preventScroll: true }); }
+  if (page) wirePage($('page'), { peek: k => { peeked = k; livePage(); } });
+  if (booked) { scrollTo({ top: 0, behavior: 'instant' }); (v === 'book' ? $('bTitle') : $('page').querySelector('h1')).focus({ preventScroll: true }); if (page) { startWorld(); livePage(); } }
   else { startWorld(); measure(); scrollTo({ top: back, behavior: 'instant' }); scrolled(); }
 }
 addEventListener('hashchange', route); addEventListener('popstate', route);
 function leave(id) { if (PAGES[id]) { location.hash = id; return route(); } if (view !== 'home') { back = 0; history.pushState(null, '', '#hello'); route(); } goTo(id); }
+
+/* ---------- information pages: the toy school plays behind every .live section ---------- */
+let peeked = null, held = null;
+function livePage() {
+  if (!view || view === 'home' || view === 'book') return; const H = innerHeight, page = $('page');
+  for (const d of page.querySelectorAll('.drift')) { const r = d.getBoundingClientRect(), p = clamp((H - r.top) / (H + r.height), 0, 1), odd = d.previousElementSibling?.classList.contains('drift'), room = d.scrollWidth - innerWidth; d.style.transform = `translateX(${-Math.max(0, room) * (odd ? 1 - p : p) * (calm ? 0 : 1)}px)`; }
+  const seen = el => { const r = el.getBoundingClientRect(); return Math.min(H, r.bottom) - Math.max(0, r.top); }, best = [...page.querySelectorAll('.live')].map(el => [seen(el), el]).sort((a, b) => b[0] - a[0])[0];
+  if (!best || best[0] < 8) return world?.set({ running: false });
+  const el = best[1], d = el.dataset; let k = d.stop, t = +d.t, mode = d.mode, l = +(d.l || d.t);
+  if (d.sched) {
+    const card = el.querySelector('.card'), bs = [...el.querySelectorAll('.day button')], line = mobile ? H * .6 : H * .52;
+    if (mobile) { const cut = Math.max(0, H * .47 - card.getBoundingClientRect().top); card.style.clipPath = cut ? `inset(${cut}px 0 0 0 round 20px)` : ''; }
+    if (held && Math.abs(scrollY - held.y) > 90) held = null;
+    const b = held?.b || bs.filter(x => x.getBoundingClientRect().top <= line).pop() || bs[0]; for (const x of bs) x.setAttribute('aria-pressed', x === b);
+    const st = b.dataset.s, m = +b.dataset.m; t = l = m === 1110 ? 1092 : m + (st === 'rest' ? 45 : 8); k = st === 'gate' ? 'gate' : st === 'out' ? 'school' : d.sched; if (m === 390) l = 480;
+  }
+  if (peeked) { k = peeked; mode = k === 'school' ? 'school' : 'room'; }
+  now = k; world?.set({ view: { a: k, b: k, f: 0 }, mode, time: l, blocks: mode === 'tour', running: true });
+}
+$('page').addEventListener('click', e => {
+  const row = e.target.closest('.day button'), cls = e.target.closest('[data-class]'), jump = e.target.closest('[data-jump]');
+  if (row) { held = { b: row, y: scrollY }; livePage(); }
+  if (cls) { const y = scrollY; $('page').innerHTML = PAGES.schedule.html(cls.dataset.class); held = null; wirePage($('page'), { peek() {} }); scrollTo({ top: Math.min(y, 200), behavior: 'instant' }); $('page').querySelector(`[data-class="${cls.dataset.class}"]`).focus({ preventScroll: true }); livePage(); }
+  if (jump) scrollTo({ top: $(jump.dataset.jump).getBoundingClientRect().top + scrollY - document.querySelector('.top').offsetHeight + 1, behavior: calm ? 'auto' : 'smooth' });
+});
+// a photo that fails to load is tried again, and never shows as a broken box
+document.addEventListener('error', e => { const i = e.target; if (i.tagName !== 'IMG') return; const n = +(i.dataset.try || 0) + 1; i.dataset.try = n; i.style.visibility = 'hidden'; if (n < 4 && !i.src.startsWith('data:')) setTimeout(() => { i.onload = () => i.style.visibility = ''; i.src = i.src.split('?')[0] + '?r=' + n; }, 700 * n); }, true);
 
 /* ---------- the menu ---------- */
 function drop(on) { $('progBtn').setAttribute('aria-expanded', on); }
@@ -81,8 +108,10 @@ hot?.snapshot?.(() => ({ v: 3, s: S, f: FIELDS.map(i => $(i).value), y: scrollY 
 async function boot(d) {
   if (d?.v === 3) { Object.assign(S, d.s); FIELDS.forEach((k, i) => $(k).value = d.f?.[i] ?? ''); }
   booking = createBooking({ S, clean, onName: words }); words(); measure(); route();
-  if (!booked) await startWorld(); document.body.dataset.ready = '1';
+  if (view !== 'book') await startWorld(); document.body.dataset.ready = '1';
 }
+// fetch the other pages' photos quietly, so they are ready before anyone clicks
+const warm = () => setTimeout(() => { if (window.IMG || navigator.connection?.saveData) return; for (const n of ['infant', 'toddler', 'preschool', 'kinder'].flatMap(k => [k + '-2', k + '-3']).concat('circle', 'i-count', 'i-climb', 'i-outfit')) new Image().src = `img/${n}.jpg`; }, 3000);
 let started; const startWorld = () => started ||= makeWorld();
 async function makeWorld() {
   try {
@@ -90,7 +119,7 @@ async function makeWorld() {
     const { createWorld } = await import('./world.js');
     world = window.__world = await createWorld($('world'), { mobile, calm, onTap: o => { if (o.say) $('speech').textContent = o.say; } });
     world.set({ stateOf }); world.onframe = () => { const b = world.bubble(), el = $('speech'); el.hidden = !b; if (b) el.style.transform = `translate(${clamp(b.x, 120, innerWidth - 120)}px, ${Math.max(90, b.y)}px) translate(-50%, -115%)`; };
-    words(); measure(); scrolled(); setTimeout(() => { if (now === 'hero' && scrollY < 100) $('speech').textContent = world.sayFrom(world.mascot, 5200) && 'Good morning!'; }, 2600);
+    words(); measure(); scrolled(); warm(); setTimeout(() => { if (view === 'home' && now === 'hero' && scrollY < 100) $('speech').textContent = world.sayFrom(world.mascot, 5200) && 'Good morning!'; }, 2600);
   } catch (e) { console.error('3D is off:', e); document.body.classList.add('nogl'); }
 }
 hot?.ready ? hot.ready(boot) : boot(hot?.data);

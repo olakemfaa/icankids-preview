@@ -240,7 +240,7 @@ export async function createWorld(canvas, { mobile, calm, onTap, onSun }) {
     sunL.position.set(Math.cos(ang) * 13, 7 + Math.sin(ang) * 11, 14); const eve = clamp((t - 980) / 110); const hush = clamp((t - 735) / 30) * clamp((885 - t) / 30); lamps.forEach(l => { l.intensity = lerp(4.2, 11, eve) * (1 - hush * 0.92); l.color.setRGB(1, lerp(0.95, 0.72, eve), lerp(0.86, 0.38, eve)); });
     fill.intensity = lerp(0.75, 0.35, eve) * (1 - hush * 0.6); paneMat.color.lerpColors(cB, new THREE.Color('#ffe08a'), eve); sunMat.color.set(eve > 0.5 ? '#ff8f4a' : '#ffd23e');
   }
-  let stateOf = () => 'room';
+  let stateOf = () => 'room', snap = false; // snap: a scene that was out of sight appears already settled
   function send(p, st) {
     if (p.state === st) return; const a = p.root.position, key = st === 'rest' || st === 'meal' ? 'room' : st, s = p.spots[key];
     const same = Math.hypot(a.x - s[0], a.y - s[1], a.z - s[2]) < 0.05; p.state = st;
@@ -251,7 +251,7 @@ export async function createWorld(canvas, { mobile, calm, onTap, onSun }) {
     for (const p of people) {
       if (!p.fixed) {
         send(p, mode === 'day' ? stateOf(p.room, shownTime) : mode === 'tour' ? 'wave' : mode === 'mix' ? (p.room === 'preschool' || p.room === 'toddler' ? 'out' : 'room') : mode === 'school' ? (p.room === 'infant' ? 'room' : 'out') : 'room');
-        if (p.from) { p.t = calm ? 1 : p.t + dt / 1.7; const t = smooth(clamp(p.t)), far = Math.abs(p.from.y - p.to.y) > 1 || Math.abs(p.from.x - p.to.x) > 3; v.lerpVectors(p.from, p.to, t); if (far) { v.z += Math.sin(t * Math.PI) * 3.2; v.y += Math.sin(t * Math.PI) * 1.1; } v.y += Math.abs(Math.sin(t * Math.PI * p.hopN)) * 0.32 * (t < 1 ? 1 : 0); const dx = v.x - p.root.position.x, dz = v.z - p.root.position.z; if (Math.hypot(dx, dz) > 0.004) p.face = Math.atan2(dx, dz); p.root.position.copy(v); if (p.t >= 1) { p.from = null; p.face = p.face2; } }
+        if (p.from) { p.t = calm || snap ? 1 : p.t + dt / 1.7; const t = smooth(clamp(p.t)), far = Math.abs(p.from.y - p.to.y) > 1 || Math.abs(p.from.x - p.to.x) > 3; v.lerpVectors(p.from, p.to, t); if (far) { v.z += Math.sin(t * Math.PI) * 3.2; v.y += Math.sin(t * Math.PI) * 1.1; } v.y += Math.abs(Math.sin(t * Math.PI * p.hopN)) * 0.32 * (t < 1 ? 1 : 0); const dx = v.x - p.root.position.x, dz = v.z - p.root.position.z; if (Math.hypot(dx, dz) > 0.004) p.face = Math.atan2(dx, dz); p.root.position.copy(v); if (p.t >= 1) { p.from = null; p.face = p.face2; } }
         const lie = p.state === 'rest' && !p.from ? 1 : 0, k = 1 - Math.exp(-dt * 7); p.lie = lerp(p.lie, lie, k);
         const ms = Math.max(0.001, p.lie); p.mat.scale.setScalar(ms); p.mat.position.z = -0.35 * p.lie; const am = p.state === 'meal' && !p.from ? 1 : 0.001; p.apple.scale.setScalar(lerp(p.apple.scale.x, am, k));
         if (p.room === 'preschool' && p.spots.out[0] === 6.8 && p.state === 'out' && !p.from) { const a = calm ? 0 : Math.sin(now * 2.1) * 0.62; p.root.position.set(6.8, 2.36 - Math.cos(a) * 1.78, 3.4 + Math.sin(a) * 1.78); p.inner.rotation.x = -a; seat.visible = true; seat.position.set(6.8, 2.36, 3.4); seat.rotation.x = -a; } else if (p.spots.out[0] === 6.8) { const a = calm ? 0 : Math.sin(now * 1.2) * 0.1; seat.rotation.x = a; }
@@ -282,7 +282,7 @@ export async function createWorld(canvas, { mobile, calm, onTap, onSun }) {
     if (cfT < 4.5) { cfT += dt; confetti.visible = true; CF.forEach((c, i) => { c.vy -= 7 * dt; c.vy *= 0.985; c.x += c.vx * dt; c.y += c.vy * dt; c.z += c.vz * dt; o3.position.set(c.x, Math.max(0.05, c.y), c.z); o3.rotation.set(c.a + cfT * c.w, cfT * c.w, 0); o3.scale.setScalar(cfT > 3.8 ? Math.max(0.001, (4.5 - cfT) / 0.7) : 1); o3.updateMatrix(); confetti.setMatrixAt(i, o3.matrix); }); confetti.instanceMatrix.needsUpdate = true; } else confetti.visible = false;
   }
   function moveCamera(dt) {
-    const a = solve(view.a), b = solve(view.b), f = smooth(clamp(view.f)), k = !cur.init || calm ? 1 : 1 - Math.exp(-dt * 5);
+    const a = solve(view.a), b = solve(view.b), f = smooth(clamp(view.f)), k = !cur.init || calm || snap ? 1 : 1 - Math.exp(-dt * 5);
     orbit.x = lerp(orbit.x, orbit.tx, 1 - Math.exp(-dt * 8)); orbit.y = lerp(orbit.y, orbit.ty, 1 - Math.exp(-dt * 8));
     const t = v.lerpVectors(a.t, b.t, f), dir = v2.lerpVectors(a.dir, b.dir, f).normalize(), sway = calm || mobile ? 0 : 1;
     const d = lerp(a.d, b.d, f) + (view.a !== view.b && a.d < 14 && b.d < 14 ? Math.sin(f * Math.PI) * 3.5 : 0), yaw = Math.atan2(dir.x, dir.z) + orbit.x + ptr.x * 0.05 * sway, pit = clamp(Math.asin(dir.y) + orbit.y - ptr.y * 0.02 * sway, 0.04, 0.8);
@@ -309,7 +309,7 @@ export async function createWorld(canvas, { mobile, calm, onTap, onSun }) {
   addEventListener('pointercancel', () => { down = null; dragSun = false; });
 
   let talk = null; const api = {
-    set(o) { if (o.view) { if (o.view.a !== view.a) { orbit.tx = orbit.ty = 0; } view = o.view; } if (o.mode) mode = o.mode; if (o.time !== undefined) time = o.time; if (o.blocks !== undefined) blocksOut = o.blocks; if (o.stateOf) stateOf = o.stateOf; if (o.running !== undefined) running = o.running; },
+    set(o) { if (o.view) { if (o.view.a !== view.a) { orbit.tx = orbit.ty = 0; } view = o.view; } if (o.mode) mode = o.mode; if (o.time !== undefined) time = o.time; if (o.blocks !== undefined) blocksOut = o.blocks; if (o.stateOf) stateOf = o.stateOf; if (o.running !== undefined) { if (o.running && !running) snap = true; running = o.running; } },
     spell, party() { cfT = 0; CF.forEach(c => Object.assign(c, { x: (Math.random() - 0.5) * 7, y: 1, z: 5, vx: (Math.random() - 0.5) * 7, vy: 7 + Math.random() * 8, vz: (Math.random() - 0.3) * 4, a: Math.random() * 6, w: 2 + Math.random() * 7 })); people.forEach((p, i) => setTimeout(() => poke(p), i * 60)); },
     cheer(room) { people.filter(p => p.room === room).forEach((p, i) => setTimeout(() => poke(p), 200 + i * 130)); },
     bubble() { if (!talk || performance.now() > talk.until) return null; talk.p.head.getWorldPosition(v); v.y += 0.42 * talk.p.size; v.project(cam); return { x: (v.x + 1) / 2 * W, y: (1 - v.y) / 2 * Hh }; },
@@ -320,8 +320,8 @@ export async function createWorld(canvas, { mobile, calm, onTap, onSun }) {
   function frame(ts) {
     requestAnimationFrame(frame); if (!running || document.hidden) { last = ts; return; }
     const raw = (ts - last) / 1000; last = ts; const dt = Math.min(0.05, Math.max(0.001, raw)), now = ts / 1000; if (raw > 0) fps = lerp(fps, 1 / raw, 0.05); if (raw < 0.2 && (slow = fps < 42 ? slow + raw : Math.max(0, slow - raw)) > 2.5 && ratio > 1) { ratio = Math.max(1, ratio - 0.3); slow = 0; renderer.setPixelRatio(ratio); renderer.setSize(W, Hh, false); }
-    shownTime = calm || Math.abs(shownTime - time) < 1 ? time : lerp(shownTime, time, 1 - Math.exp(-dt * 7));
-    light(shownTime); moveThings(dt, now); movePeople(dt, now); moveCamera(dt); renderer.render(scene, cam); api.onframe?.();
+    shownTime = calm || snap || Math.abs(shownTime - time) < 1 ? time : lerp(shownTime, time, 1 - Math.exp(-dt * 7));
+    light(shownTime); moveThings(dt, now); movePeople(dt, now); moveCamera(dt); snap = false; renderer.render(scene, cam); api.onframe?.();
   }
   requestAnimationFrame(frame); return api;
 }

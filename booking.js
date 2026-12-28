@@ -6,7 +6,7 @@ const ROOMS = {
   toddler: { chip: '14 months to 2', room: 'the toddler room', pic: 'room-toddler', cap: 'The real toddler room' },
   preschool: { chip: '3 or 4', room: 'the preschool room', pic: 'room-preschool', cap: 'The real preschool room' },
   kinder: { chip: '5 or 6', room: 'the kindergarten room', pic: 'room-kindergarten', cap: 'The real kindergarten room' },
-  school: { chip: 'Older', room: 'school-age care', pic: 'room-camp', cap: 'School age and summer camp', see: { m: 'A quiet look around', a: 'Homework and outside play' } }
+  school: { chip: 'Older', room: 'school-age care', pic: 'i-hen', cap: 'A petting zoo visit', see: { m: 'A quiet look around', a: 'Homework and outside play' } }
 };
 // the hours each class is most worth seeing, from the center's posted schedules (rest time and diaper changes left out)
 const TIMES = { infant: [540, 600, 660, 900, 960, 1020], toddler: [540, 600, 630, 660, 900, 990], preschool: [540, 570, 615, 645, 960, 990], kinder: [540, 600, 660, 780, 960, 990], school: [540, 600, 660, 930, 960, 1020] };
