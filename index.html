@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>I Can Kids website preview</title>
+<meta name="claude:search" content="Design preview of a new website for a child care center in Edison, New Jersey, told as one day. A 3D toy model of the school fills the screen: type a child's name to spell it in falling alphabet blocks, then scroll from the 6:30 front gate through each classroom to sunset pick-up, meet a chat helper, and book a tour on its own three-step booking page. Daycare website redesign, interactive 3D story.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design preview: infant care through kindergarten on Route 1 in Edison, New Jersey.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#hello">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="speech" aria-live="polite" hidden></div>
+
+<div class="ribbon">Design preview for I Can Kids by icL Digital Services. This is not the center’s live website.</div>
+<header class="top">
+  <a class="logo" href="#hello"><img src="img/logo.png" width="434" height="148" alt="I Can Kids Child Care and Learning Center"></a>
+  <div class="rail"><p><b id="clock">6:30</b><span id="where">Scroll, or drag the sun</span></p><input id="time" type="range" min="390" max="1095" step="1" value="390" aria-label="Move through the day"></div>
+  <a class="btn" href="#book-a-tour">Book a tour</a>
+</header>
+<main id="main">
+<section class="stop hero" id="hello" data-stop="hero" data-t="390" data-l="500" data-mode="mix" data-where="Scroll, or drag the sun">
+  <div class="intro">
+    <h1 data-d="The school built on “I can.”" data-p="The school where {n} can."></h1>
+    <p class="big">Spend one day with us. Babies to kindergarten in Edison, weekdays 6:30 to 6:30, meals and snacks included.</p>
+  </div>
+  <form class="meet" id="meet">
+    <label for="kid">Child’s first name<input id="kid" type="text" maxlength="10" autocomplete="off" placeholder="Maya"></label>
+    <label for="age">Age<select id="age"><option value="">Choose</option><option value="infant">Under 14 months</option><option value="toddler">14 months to 2</option><option value="preschool">3 or 4</option><option value="kinder">5 or 6</option><option value="school">Older</option></select></label>
+    <button class="btn" type="submit" id="go">Start the day</button>
+    <p id="meetNote">The name stays on this page.</p>
+  </form>
+</section>
+
+<section class="stop flip" id="morning" data-stop="gate" data-t="415" data-l="505" data-mode="day" data-where="The front gate"><article class="card paper">
+  <p class="who"><b>6:55</b> The front gate</p>
+  <h2 data-d="Goodbye is the hardest part." data-p="Leaving {n} is the hardest part."></h2>
+  <p>So nobody rushes it. From 6:30 to 8:30, the only thing on the schedule is arriving and saying hello. There’s time for a slow hug or a few tears. Breakfast is at 8:30, and that helps.</p>
+  <blockquote>“Each morning as soon as I drive into the parking lot the boys yell ‘Yea School.’ At the end of the day when we pick them up they don’t want to leave.”<footer>Maureen and George Weber, grandparents of two-year-old twins</footer></blockquote>
+</article></section>
+
+<section class="stop" id="infant" data-stop="infant" data-t="540" data-mode="room" data-where="Baby room"><article class="card lime">
+  <p class="who"><b>9:00</b> Baby room, 6 weeks to 1 year</p>
+  <h2 data-d="Babies keep their own clock." data-p="{n} keeps a baby’s clock." data-only="infant"></h2>
+  <p>There’s no fixed schedule in here. Feedings, floor time and naps follow each baby, and the day changes as your baby does. While they’re awake, everything has a purpose: a song is early language, and a ball just out of reach is a reason to crawl.</p>
+  <dl><dt>On the mat</dt><dd>Tummy time, reaching, rolling, first words and first signs</dd><dt>At the door</dt><dd>A real conversation at drop-off and again at pick-up, so both of you know how the day and the night went</dd><dt>Milestones</dt><dd>If we spot one, we tell you, so you can watch for it at home</dd></dl>
+  <a class="real" href="https://youtu.be/hoMxwqWoWTs"><img src="img/room-infant.jpg" loading="lazy" alt="Two babies at an activity center in the real infant room"><span>See the real baby room on video</span></a>
+</article></section>
+
+<section class="stop flip" id="toddler" data-stop="toddler" data-t="585" data-mode="room" data-where="Toddler room"><article class="card yellow">
+  <p class="who"><b>9:45</b> Toddler room, 14 months to 3 years</p>
+  <h2 data-d="Paint on both hands by 9:45." data-p="{n}, paint on both hands by 9:45." data-only="toddler"></h2>
+  <p>Toddlers want to do it themselves, so we set the room up to let them. They feed themselves, wash their own hands and pick the next puzzle. “No” gets to be a favorite word for a while, and a tantrum doesn’t scare anyone here.</p>
+  <dl><dt>Mornings</dt><dd>Story time on the carpet, play dough, art, then the welcome song and the weather</dd><dt>Moving</dt><dd>Outside twice a day to kick, run and climb, or in the gym if it’s raining</dd><dt>New skills</dt><dd>Two words becoming sentences, drawing, and potty training when your child is ready</dd></dl>
+  <a class="real" href="https://youtu.be/iWrHlPid9yo"><img src="img/room-toddler.jpg" loading="lazy" alt="Toddlers in smocks painting in the real toddler room"><span>See the real toddler room on video</span></a>
+</article></section>
+
+<section class="stop" id="kinder" data-stop="kinder" data-t="660" data-mode="room" data-where="Kindergarten"><article class="card blue">
+  <p class="who"><b>11:00</b> Kindergarten, 5 and 6 years</p>
+  <h2 data-d="Reading at 10:00, math at 11:00." data-p="{n} is reading by 10:00." data-only="kinder"></h2>
+  <p>This is a full-day kindergarten based on New Jersey’s standards. The hard thinking happens in the morning while everyone’s fresh. After lunch there’s art, science, social studies and two trips outside.</p>
+  <dl><dt>Morning</dt><dd>Calendar and current events, letter skills, reading, learning centers, then math</dd><dt>Tools</dt><dd>An interactive whiteboard the children write on themselves</dd><dt>By June</dt><dd>A child who’s ready for first grade and used to saying “I can do that”</dd></dl>
+  <a class="real" href="https://youtu.be/S_Rkz5EhNO0"><img src="img/room-kindergarten.jpg" loading="lazy" alt="A teacher reading aloud in the real kindergarten room"><span>See the real kindergarten on video</span></a>
+</article></section>
+
+<section class="stop" id="nap" data-stop="preschool" data-t="780" data-mode="day" data-where="Rest time"><article class="card ink">
+  <p class="who"><b>1:00</b> Rest time</p>
+  <h2 data-d="Shhh. It’s nap time." data-p="Shhh. {n} is asleep."></h2>
+  <p>Toddlers and preschoolers rest until 2:30. You’re at work, wondering how the morning went. You’ll know, because your child’s teacher emails you every day with pictures and notes on meals, naps and what they made.</p>
+  <p class="mail"><img src="img/i-dough.jpg" alt=""><span><b>Sample email home</b>Ate all of breakfast. Made blue play dough circles. Asleep by 12:30.</span></p>
+</article></section>
+
+<section class="solid photos" id="real" data-where="Real photos"><div class="wrap">
+  <div class="head"><h2>That was the toy school. This is the real one.</h2><div><p class="wide">These are the center’s own photos. Pick one up and move it around.</p><p class="narrow">These are the center’s own photos. Swipe through them.</p></div></div>
+  <div class="pile" id="pile"></div>
+</div></section>
+
+<section class="stop" id="school" data-stop="school" data-t="930" data-mode="school" data-where="The bus is back"><article class="card ink">
+  <p class="who"><b>3:30</b> School age and summer camp</p>
+  <h2 data-d="Off the bus, homework done, back outside." data-p="{n}: off the bus, homework, outside." data-only="school"></h2>
+  <p>Before school, we open at 6:30 and stay with your child until the bus comes, delayed openings included. After school, we’re here until 6:30 with a place to finish homework and time to play.</p>
+  <dl><dt>Around the World week</dt><dd>Campers make passports and plane tickets, then cook, paint and play their way through Asia, Greece and Africa</dd><dt>Outer Space week</dt><dd>Telescopes, meteor showers and an astronaut obstacle course</dd><dt>Famous Paintings week</dt><dd>Their own Monets and Pollocks, sold at a silent auction for a charity</dd></dl>
+</article></section>
+
+<section class="stop flip" id="preschool" data-stop="preschool" data-t="960" data-mode="room" data-where="Preschool"><article class="card orange">
+  <p class="who"><b>4:00</b> Preschool, 3 and 4 years</p>
+  <h2 data-d="Science at 4:00. Music at 4:30." data-p="{n} has science at 4:00." data-only="preschool"></h2>
+  <p>Three- and four-year-olds do best when they know what comes next, so the day keeps the same shape while what’s inside it changes. Teachers plan half of it. The children start the rest, like a block city that takes over the map rug.</p>
+  <dl><dt>At the table</dt><dd>Letters and writing at 9:30, then numbers and patterns after snack</dd><dt>With friends</dt><dd>Taking turns, being kind, and settling their own arguments with a teacher close by</dd><dt>For you</dt><dd>Class schedules and school newsletters, so “What did you do today?” gets a better answer than “Nothing”</dd></dl>
+  <a class="real" href="https://youtu.be/CTohh-3cIZU"><img src="img/room-preschool.jpg" loading="lazy" alt="A preschooler sorting colored rings in the real classroom"><span>See the real preschool room on video</span></a>
+</article></section>
+
+<section class="solid worries" id="worries" data-where="Your worries"><div class="wrap">
+  <h2>What’s worrying you?</h2>
+  <div class="cols"><ul id="wlist"></ul><div id="wpanel" aria-live="polite"></div></div>
+  <button class="btn sun" id="askElse" type="button">Worried about something else?</button>
+</div></section>
+
+<section class="stop tour" id="tour" data-stop="tour" data-t="1095" data-mode="tour" data-where="Pick-up time"><div class="card paper">
+  <p class="who"><b>6:15</b> Pick-up time</p>
+  <h2 data-d="That was one day.&#10;Come see it for real." data-p="That was {n}’s day.&#10;Come see it for real."></h2>
+  <p>Pick a weekday and a time. You’ll see what the class does at that hour before you choose, and you can send your questions ahead.</p>
+  <a class="btn big-btn" href="#book-a-tour">Book a tour</a>
+  <address><a href="https://www.google.com/maps/search/?api=1&query=806+Route+1+North,+Edison,+NJ+08817">806 Route 1 North, Edison, NJ 08817</a><a href="tel:+17326629381">(732) 662-9381</a><a href="mailto:julie@icankidschildcare.com">julie@icankidschildcare.com</a></address>
+</div></section>
+</main>
+
+<div id="book" role="main" hidden>
+  <header class="bhead"><a class="logo" href="#hello"><img src="img/logo.png" width="434" height="148" alt="I Can Kids, back to the school"></a><a class="call" href="tel:+17326629381"><span>Rather talk?</span> (732) 662-9381</a></header>
+  <section class="bhero">
+    <div class="pitch">
+      <h1 id="bTitle" tabindex="-1"></h1>
+      <p>Pick a time and walk in while class is on. Stand in the room, talk to the teachers and get every question answered in person.</p>
+      <figure class="bphoto"><img id="bPic" src="img/room-preschool.jpg" width="1280" height="720" alt=""><figcaption id="bCap"></figcaption></figure>
+    </div>
+    <div class="bcard" id="bCard">
+      <form id="bForm" novalidate>
+        <div class="prog"><span id="bCount"></span><i><b id="bBar"></b></i></div>
+        <div id="bStep1"><h2 tabindex="-1">Who’s the tour for?</h2>
+          <label class="f">Your child’s first name <small>optional</small><input id="bKid" type="text" maxlength="24" autocomplete="off"></label>
+          <p class="q">How old are they?</p><div class="picks ages" id="bAges" role="group" aria-label="Age"></div><p class="hint" id="bRoom" aria-live="polite"></p></div>
+        <div id="bStep2" hidden><h2 tabindex="-1">When can you come?</h2>
+          <div class="picks dates" id="bDates" role="group" aria-label="Day"></div>
+          <p class="q">What you’d walk in on</p><div class="picks times" id="bTimes" role="group" aria-label="Time"></div></div>
+        <div id="bStep3" hidden><h2 tabindex="-1">Who should we expect?</h2>
+          <p class="sum" id="bSum"></p>
+          <label class="f">Your name<input id="bName" type="text" autocomplete="name"></label>
+          <div class="two"><label class="f">Mobile number<input id="bPhone" type="tel" inputmode="tel" autocomplete="tel"></label><label class="f">Email <small>optional</small><input id="bMail" type="email" inputmode="email" autocomplete="email"></label></div>
+          <p class="q">When do you need care? <small>optional</small></p><div class="picks when" id="bWhen" role="group" aria-label="When you need care"></div></div>
+        <p class="err" id="bErr" role="alert"></p>
+        <div class="acts"><button class="btn dark" id="bBack" type="button">Back</button><button class="btn" id="bGo" type="submit"></button></div>
+        <p class="fine">You’ll get a confirmation by phone or text.</p>
+      </form>
+      <div id="bTicket" tabindex="-1" hidden>
+        <h2>Your tour is booked.</h2>
+        <div class="stub"><p class="kd" id="kDate"></p><p class="kt" id="kTime"></p><p id="kWho"></p><p id="kSee"></p></div>
+        <div id="kAskBox"><p class="q">You’re asking</p><ul id="kAsk"></ul></div>
+        <p class="fine">This is a design preview, so nothing was sent to the center. On the finished website, this books the time and the center confirms it.</p>
+        <div class="acts"><a class="btn" id="kCal" href="#">Add to Google Calendar</a><button class="btn dark" id="kEdit" type="button">Change time</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="bask"><div class="wrap"><div><h2>Bring the hard questions.</h2><p id="bAskNote" aria-live="polite"></p></div><div id="bAsk" role="group" aria-label="Questions for the tour"></div><button class="btn" id="bAskGo" type="button">Pick my time</button></div></section>
+  <section class="bsay"><div class="wrap">
+    <blockquote>“Everyone knows us by name so the atmosphere feels more like a family.”<footer>Joann, parent</footer></blockquote>
+    <blockquote>“I love that they provide meals and snacks that are well-balanced and different. My kids are eating all types of different food!”<footer>Shawn and Joanne Martin, parents</footer></blockquote></div></section>
+  <section class="bend"><div class="wrap"><div><h2>On Route 1, with parking.</h2><p>806 Route 1 North, Edison, NJ 08817. Open Monday to Friday, 6:30 AM to 6:30 PM.</p><p><a href="https://www.google.com/maps/search/?api=1&query=806+Route+1+North,+Edison,+NJ+08817">Get directions</a></p></div><button class="btn" id="bEndGo" type="button">Pick my time</button></div>
+    <p class="wrap fine">Design preview by icL Digital Services. Photos, schedules and quotes come from the center’s current website and YouTube channel. Tour times are examples until the center sets its own.</p></section>
+  <button class="btn" id="bStick" type="button">Pick my time</button>
+</div>
+
+<footer class="solid"><div class="wrap"><img src="img/logo.png" width="434" height="148" alt="I Can Kids Child Care and Learning Center">
+  <nav aria-label="The day"><a href="#morning">6:55 Front gate</a><a href="#infant">9:00 Babies</a><a href="#toddler">9:45 Toddlers</a><a href="#kinder">11:00 Kindergarten</a><a href="#nap">1:00 Rest time</a><a href="#real">Real photos</a><a href="#school">3:30 School age</a><a href="#preschool">4:00 Preschool</a><a href="#worries">Your worries</a><a href="#tour">6:15 Pick-up</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://www.facebook.com/ICanKids">Facebook</a><a href="https://www.youtube.com/user/iCanKidsChildCare">YouTube</a><a href="https://www.icankidschildcare.com/video-testimonials/">Parents on video</a><a href="https://www.icankidschildcare.com/career/">Teach with us</a></nav>
+  <p>Design preview by icL Digital Services. The logo, photos, schedules and quotes come from the center’s current website and YouTube channel. The emails home are samples.</p></div></footer>
+
+<div class="bar"><a class="btn dark" href="tel:+17326629381">Call</a><a class="btn" href="#book-a-tour">Book a tour</a></div>
+<button id="chatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#e01f26"><circle cx="14" cy="24" r="8"/><circle cx="21" cy="14" r="8.5"/><circle cx="32" cy="10" r="9"/><circle cx="43" cy="14" r="8.5"/><circle cx="50" cy="24" r="8"/></g><circle cx="32" cy="34" r="20" fill="#ffe1cf"/><g fill="#1c1210"><circle cx="25" cy="32" r="2.8"/><circle cx="39" cy="32" r="2.8"/></g><path d="M23 40a10 8 0 0 0 18 0" fill="none" stroke="#7a1f1f" stroke-width="3" stroke-linecap="round"/></svg><span>Ask me</span></button>
+<section id="chat" role="dialog" aria-label="Chat helper" hidden>
+  <header><div><h2>Ask I Can Kids</h2><p>Automatic helper, not a person</p></div><button class="round" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header>
+  <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+  <div id="chips"></div>
+  <form id="ask"><input id="q" type="text" aria-label="Your question" placeholder="Ask about naps, meals, hours…" autocomplete="off" maxlength="240"><button class="round" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
